@@ -1,0 +1,69 @@
+{
+  "kind": "collectionType",
+  "collectionName": "reportes",
+  "info": {
+    "singularName": "reporte",
+    "pluralName": "reportes",
+    "displayName": "reporte"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "lat": {
+      "type": "decimal"
+    },
+    "lng": {
+      "type": "decimal"
+    },
+    "categoria": {
+      "type": "enumeration",
+      "enum": [
+        "bache",
+        "árbol caído",
+        "basural",
+        "boca de adictos"
+      ]
+    },
+    "detalle": {
+      "type": "text"
+    },
+    "nombre": {
+      "type": "string",
+      "required": true
+    },
+    "celular": {
+      "type": "biginteger",
+      "required": true
+    },
+    "fotos": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "estado": {
+      "type": "enumeration",
+      "default": "pendiente",
+      "enum": [
+        "pendiente",
+        "solucionado"
+      ]
+    },
+    "departamento": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::departamento.departamento"
+    },
+    "fuente": {
+      "type": "string",
+      "default": "software-monitoreo"
+    }
+  }
+}

@@ -1,6 +1,15 @@
 export default [
   'strapi::logger',
   'strapi::errors',
+
+  
+  {
+    name: 'global::supabase-key',
+    config: {
+      secret: process.env.SUPABASE_WEBHOOK_KEY,
+    },
+  },
+
   'strapi::security',
   'strapi::cors',
   'strapi::poweredBy',
